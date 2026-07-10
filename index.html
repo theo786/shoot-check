@@ -79,7 +79,7 @@
 <body>
 <header>
   <h1>📋 박서흥 인터뷰 — 현장 진행표</h1>
-  <div class="sub">7/11(토) · 탭 = 완료(줄긋기) · 자동저장</div>
+  <div class="sub">7/11(토) · 탭 = 완료(줄긋기) · <span id="syncdot">● 연결 중…</span></div>
   <div id="totalbar"><div id="totalfill"></div></div>
 </header>
 
@@ -310,19 +310,58 @@
 
 <script>
 const KEY='psh_shoot_v2';
+const SB_URL='https://ksuiqtlrcenzedtlxyrb.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtzdWlxdGxyY2VuemVkdGx4eXJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMTQwMDUsImV4cCI6MjA5MjY5MDAwNX0.njN2LI7ipPkTNsm6xoarNuI8yKWLAmSK1Uqvig7Qqpg';
+const REST=SB_URL+'/rest/v1/shoot_state';
+const HDRS={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
 let state={};
 try{state=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){state={};}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+let pushTimer=null, dirty=false, pushing=false;
+function setSync(t){var el=document.getElementById('syncdot'); if(el) el.textContent=t;}
+function save(){localStorage.setItem(KEY,JSON.stringify(state)); dirty=true; clearTimeout(pushTimer); pushTimer=setTimeout(pushRemote,600);}
+async function pushRemote(){
+  pushing=true;
+  try{
+    await fetch(REST,{method:'POST',headers:Object.assign({},HDRS,{'Prefer':'resolution=merge-duplicates'}),
+      body:JSON.stringify([{id:'psh',data:state,updated_at:new Date().toISOString()}])});
+    dirty=false; setSync('● 동기화됨');
+  }catch(e){setSync('● 오프라인 (기기엔 저장됨)');}
+  pushing=false;
+}
+async function pullRemote(){
+  if(dirty||pushing) return;
+  try{
+    const r=await fetch(REST+'?id=eq.psh&select=data',{headers:HDRS});
+    const j=await r.json();
+    if(Array.isArray(j)&&j[0]&&j[0].data){
+      const remote=j[0].data;
+      if(JSON.stringify(remote)!==JSON.stringify(state)){
+        state=remote; localStorage.setItem(KEY,JSON.stringify(state)); applyAll();
+      }
+      setSync('● 동기화됨');
+    }
+  }catch(e){}
+}
+function applyAll(){
+  document.querySelectorAll('li.q').forEach(function(li){
+    li.classList.toggle('done',!!state[li.dataset.id]);
+  });
+  document.querySelectorAll('.oxrow').forEach(function(row){
+    const k=row.dataset.k;
+    row.querySelector('.o').classList.toggle('sel',state[k]==='O');
+    row.querySelector('.x').classList.toggle('sel',state[k]==='X');
+    row.classList.toggle('answered',!!state[k]);
+  });
+  refresh();
+}
 
 document.querySelectorAll('details').forEach(function(d,di){
   d.querySelectorAll('li.q').forEach(function(li,qi){
     const id='q'+di+'_'+qi;
     li.dataset.id=id;
-    if(state[id]) li.classList.add('done');
     li.addEventListener('click',function(){
-      li.classList.toggle('done');
-      state[id]=li.classList.contains('done')?1:0;
-      save(); refresh();
+      state[id]=li.classList.contains('done')?0:1;
+      save(); applyAll();
     });
   });
 });
@@ -330,14 +369,8 @@ document.querySelectorAll('details').forEach(function(d,di){
 document.querySelectorAll('.oxrow').forEach(function(row){
   const k=row.dataset.k;
   const o=row.querySelector('.o'), x=row.querySelector('.x');
-  function apply(){
-    o.classList.toggle('sel',state[k]==='O');
-    x.classList.toggle('sel',state[k]==='X');
-    row.classList.toggle('answered',!!state[k]);
-  }
-  o.addEventListener('click',function(e){e.stopPropagation(); state[k]=state[k]==='O'?null:'O'; save(); apply(); refresh();});
-  x.addEventListener('click',function(e){e.stopPropagation(); state[k]=state[k]==='X'?null:'X'; save(); apply(); refresh();});
-  apply();
+  o.addEventListener('click',function(e){e.stopPropagation(); state[k]=state[k]==='O'?null:'O'; save(); applyAll();});
+  x.addEventListener('click',function(e){e.stopPropagation(); state[k]=state[k]==='X'?null:'X'; save(); applyAll();});
 });
 
 function refresh(){
@@ -367,15 +400,14 @@ function toggleAll(){
   document.querySelectorAll('details').forEach(function(d){d.open=allOpen;});
 }
 function resetAll(){
-  if(confirm('모든 체크를 초기화할까?')){
-    state={}; save();
-    document.querySelectorAll('li.q').forEach(function(l){l.classList.remove('done');});
-    document.querySelectorAll('.oxbtn').forEach(function(b){b.classList.remove('sel');});
-    document.querySelectorAll('.oxrow').forEach(function(r){r.classList.remove('answered');});
-    refresh();
+  if(confirm('모든 체크를 초기화할까? (모든 기기에 반영됨)')){
+    state={}; save(); applyAll();
   }
 }
-refresh();
+applyAll();
+pullRemote();
+setInterval(pullRemote,4000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pullRemote();});
 </script>
 </body>
 </html>
