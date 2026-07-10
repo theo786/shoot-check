@@ -74,6 +74,14 @@
   footer button{flex:1; padding:12px; border-radius:12px; border:1px solid var(--line);
     background:var(--card); color:var(--txt); font-size:14px; font-weight:700;}
   footer button.danger{color:var(--red);}
+  .fold{margin:8px 8px; border:1px dashed #3a3e46; border-radius:10px; overflow:hidden;}
+  .foldhead{padding:10px 12px; font-size:13px; font-weight:800; color:var(--book); cursor:pointer; user-select:none;}
+  .foldhead::before{content:'▸ ';}
+  .fold.open .foldhead::before{content:'▾ ';}
+  .foldbody{display:none; padding:0 12px 12px; font-size:13.5px; color:#c8ccd2; line-height:1.6;}
+  .fold.open .foldbody{display:block;}
+  .foldbody b{color:var(--txt);}
+  .foldbody .pg{color:var(--warn); font-weight:700;}
 </style>
 </head>
 <body>
@@ -97,6 +105,23 @@
 <li class="q"><span class="box">✓</span><span class="t">단백질 음료 준비 (운동 씬 거절 컷용)</span></li>
 <li class="q"><span class="box">✓</span><span class="t">만렙 테스트 O/X 진행 준비</span></li>
 </ul>
+<div class="fold"><div class="foldhead">📋 기획 의도 · 타깃 · 컨셉</div><div class="foldbody">
+<b>기획 의도</b> — 내추럴 63세 산스장 할배 박서흥님. 맨몸, 산스장. 헬스장 없이 매일 같은 루틴을 반복해 만들어낸 20대 몸. 그의 하루를 밀착해서 따라다닌다. 아침 운동 후 꺼내 드시는 도시락부터 집에서 차려 드시는 식사까지, 이 몸을 만든 식단을 들여다본다. 핵심은 단백질이고, 델쥬아 닭가슴살면은 그 식단 안에 자연스럽게 녹아있다.<br><br>
+<b>타깃</b> — 40~50대 건강관리에 관심 있는 남녀 / 운동은 하는데 몸이 안 좋아지는 사람 / 나이 들수록 체력 떨어지는 게 느껴지는 사람 / 식단은 챙기고 싶은데 뭘 먹어야 할지 모르는 사람 / 닭가슴살·보충제에 질린 사람<br><br>
+<b>컨셉</b> — 정직하게 일하고, 정직하게 운동하고, 가공되지 않은 정직한 음식을 먹는다. 그 결과를 몸으로 보여주는 63세 청년의 다큐멘터리. 내추럴 + 저속노화.
+</div></div>
+<div class="fold"><div class="foldhead">🎯 핵심 소구점 — 하루 종일 이 3개로 수렴시키기</div><div class="foldbody">
+<b>"비결은 없다, 오직 정직한 반복과 단백질"</b> — 그 정직한 식단 안에 델쥬아가 있다.<br><br>
+<b>1. 매일 챙긴다</b> — 63세의 몸으로 산스장을 버텨내려면 단백질은 미용이 아니라 생존이다.<br>
+<b>2. 질리지 않게 먹는다</b> — 닭가슴살만 씹으면 무슨 재미. 맛없고 퍽퍽하면 매일 못 먹는다. 면 요리라서 가능한 지속 가능한 단백질 식단.<br>
+<b>3. 꾸준히 반복한다</b> — 끓는 물에 5분. 복잡하지 않으니까 매일 반복이 가능하다.
+</div></div>
+<div class="fold"><div class="foldhead">🖼 썸네일·제목 후보 — 오늘 확보해야 할 멘트들</div><div class="foldbody">
+<b>산스장 씬</b> · 썸: [보충제 ZERO] "늙으면 몸보다 '속'이 편해야지" / 제: 63세 산스장 할배의 아침 7시 루틴 — "단백질 가루요? 전 평생 구경도 못 해봤습니다"<br><br>
+<b>식사 씬</b> · 썸: "비결은 없다. 매일 채우고, 질리지 않게 반복할 뿐." / 제: 63세 몸짱 할배의 비밀은 특별한 게 없습니다<br><br>
+<b>집 씬</b> · 썸: [10일 리얼 검증] "밀가루 국수는 속 더부룩했는데..." ⚠️실제 발언 확보 필수 / 제: 63세 턱걸이 고수가 10일 동안 닭가슴살면만 먹어본 솔직한 결과<br><br>
+<b>범용</b> · 썸: 가루 한 번 안 탔습니다 / 제: 63세 청년, 보충제 없이 만든 몸의 비결은 OOO 식단
+</div></div>
 </div>
 </details></div>
 
@@ -162,7 +187,23 @@
 <li class="q"><span class="box">✓</span><span class="t">D. "단백질이 근육만이 아니라 기운·머리·기분까지 잡아주는 재료래요. 지금 쌩쌩하신 거, 식단이 반은 만든 걸 수도 있어요"</span></li>
 <li class="q"><span class="box">✓</span><span class="t">D. "'내가 잘 먹어서 이렇게 활력이 있는 거구나' 생각해보신 적 있으세요?" <span class="note">목표 반응: "몰랐는데 그거였네"</span></span></li>
 </ul>
-<div class="info">⚠️ <b>유도 실패 대비</b> — "딱히 모르겠다"면 대조법 전환: ① 단백질 신경 안 쓰던 시절이랑 비교하면 몸 상태 달라요? ② 하루 못 챙긴 날은 기운이 다르던가요?</div>
+<div class="info">⚠️ <b>유도 실패 대비</b> — "딱히 모르겠다"면 억지로 끌지 말고 대조법 전환: ① "예전에 단백질 신경 안 쓰고 대충 드시던 시절이랑 지금이랑 비교하면 몸 상태가 달라요?" ② "하루라도 제대로 못 챙겨 드신 날은 어떠세요? 기운이 다르던가요?"</div>
+<div class="fold"><div class="foldhead">📓 책 실탄 3개 — 유도 라인에 박아 쓸 근거 (전문)</div><div class="foldbody">
+<b>무기 1 — 헤더 레이디 박사 실험</b> <span class="pg">p.227~228</span><br>
+아침에 단백질 35g 먹은 그룹이 시리얼(13g) 그룹보다 저녁까지 포만감·만족감이 크고, 뇌 스캔상 음식 갈망까지 적었다. 서흥님이 아침에 소고기 든든히 드시는 게 정확히 이 케이스 — "아침 잘 먹으면 하루가 안 무너진다"는 서흥님 경험이 <b>실험으로 증명된 현상</b>이 됨. → <b>C단계 유도에 사용</b><br><br>
+<b>무기 2 — 소고기의 8대 영양소</b> <span class="pg">p.173</span><br>
+소고기엔 니아신(에너지 대사), B6·B12(뇌 기능), 크레아틴(뇌+근육 에너지)이 있어서 "활력·머리 맑음"이 기분 탓이 아니라 <b>성분에 근거</b>. 델쥬아는 병아리콩(식물)이라, 서흥님 소고기 → 델쥬아로 넘길 땐 <b>"동물성이 좋지만 매일 소고기는 힘드니 면으로 보완"</b>이라는 다리를 놓기.<br><br>
+<b>무기 3 — 합성대사 저항성</b> <span class="pg">p.161~162</span><br>
+나이 들면 몸이 호르몬엔 둔해지고 <b>식단의 질·류신에 더 민감</b>해진다. 젊을 땐 대충 먹어도 근육이 버티지만 63세엔 <b>뭘 먹느냐가 젊을 때보다 더 중요</b>. 서흥님 활력이 운동만이 아니라 식단이 반이라는 주장의 생리학적 뿌리. → <b>D 클로징에 사용</b><br><br>
+이 세 개를 A~D 유도 라인에 실탄으로 박으면 "감성 유도"가 "근거 있는 발견"이 된다. C에 무기1, D에 무기3.
+</div></div>
+<div class="fold"><div class="foldhead">📓 포에버 스트롱 추가 질문 Q2~Q7 — 시간 남으면</div><div class="foldbody">
+<b>Q2. 일주일이라도 운동을 쉬면 어떠세요?</b> <span class="pg">p.301</span> "일주일만 운동을 쉬어도 근력이 대략 12% 손실된다" → 유도: "그래서 비가 와도 쉬지 않는다"<br><br>
+<b>Q3. 헬스장 기구 없이 맨몸으로만 이 몸이 가능해요?</b> <span class="pg">p.304~305</span> 맨몸도 저항운동 → 유도: "철봉이 내 헬스장이다"<br><br>
+<b>Q4. 단백질 언제부터 챙기셨어요? 전후로 달라진 게?</b> <span class="pg">p.95~96</span> 나이 들어 단백질 섭취 이점: 골밀도·근육 손실 속도·회복력 → 유도: "보충제 없이 원물로만이 내 방식"<br><br>
+<b>Q6. 또래들이랑 지금 많이 다르죠? 차이가 뭐라고 생각해요?</b> <span class="pg">p.94</span> "나이는 뛰어난 평형추" → 습관이 전부다 클로징 / <span class="pg">p.163</span> 51~70세 남성 중 단백질 권장량 채우는 사람 10%뿐 → 자막: "또래 90%는 단백질 부족, 서흥님은 반대였다"<br><br>
+<b>Q7. 전문가들은 한 끼 단백질 30g은 챙겨야 근육이 유지된다는데, 서흥님은 한 끼에 얼마나?</b> <span class="pg">p.163</span> 끼니당 최소 30g = 근육 회복(MPS) 역치 → 패키지 씬(33.6g)에서 자막으로 회수: "전문가 최소 기준을 한 봉으로 충족"
+</div></div>
 
 <div class="grp">② 운동 철학</div>
 <ul>
@@ -271,14 +312,15 @@
 <div class="sec"><details>
 <summary><span class="time">테스트</span><span class="stitle">단백질 만렙 테스트 (6문항, 카페/자택 씬)</span><span class="cnt"></span></summary>
 <div class="body">
+<div class="info"><b>진행 방식</b> — 카페/자택 씬에서 진행자가 문항을 소리 내어 읽고 → 서흥님이 YES/NO → O/X 체크. 일반인은 1~2개 YES면 많은 편, 서흥님은 5~6개 예상. <b>만점 근처 나오는 순간이 하이라이트 컷.</b> 각 문항 = 라이언 박사 『포에버 스트롱』 기준.</div>
 <div class="ment"><span class="mtag">📋 오프닝 멘트 — 그대로 읽기</span>"서흥님, 제가 재밌는 거 하나 해볼게요. 미국 근육 전문가 라이언 박사가 만든 기준으로 짠 단백질 테스트예요. 여섯 문항인데, 보통 사람은 한두 개 나오면 많이 나오는 거거든요. 서흥님은 몇 개 나오는지 한번 보시죠. YES면 O, NO면 X로 갈게요."</div>
 <div id="oxlist">
-<div class="oxrow" data-k="t1"><div class="qt">1. 아침 첫 끼에 고기·달걀·생선이 있나요? (빵·커피로 때우면 X)</div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
-<div class="oxrow" data-k="t2"><div class="qt">2. 매 끼니 손바닥 크기만 한 고기·생선·달걀·두부가 올라오나요? <span class="note">자막: 손바닥 한 장 ≈ 단백질 30g</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
-<div class="oxrow" data-k="t3"><div class="qt">3. 저녁 한 끼에 몰아먹지 않고 세 끼 고르게 드시나요?</div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
-<div class="oxrow" data-k="t4"><div class="qt">4. 라면·빵·배달음식으로 끼니 때우는 게 주 2회 이하인가요?</div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
-<div class="oxrow" data-k="t5"><div class="qt">5. 보충제·파우더 없이 음식으로만 단백질을 채우시나요? <span class="note">서흥님 킥멘트 기대 자리</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
-<div class="oxrow" data-k="t6"><div class="qt">6. 이 식습관, 몇 달이 아니라 몇 년째 이어오고 계신가요?</div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
+<div class="oxrow" data-k="t1"><div class="qt">1. 아침 첫 끼에 고기·달걀·생선이 있나요? (빵·커피로 때우면 X) <span class="note">근거 p.176, 226 "첫 끼가 하루 중 가장 중요" · 예상 O</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
+<div class="oxrow" data-k="t2"><div class="qt">2. 매 끼니 손바닥 크기만 한 고기·생선·달걀·두부가 올라오나요? <span class="note">근거 p.163 "끼니당 최소 30g = MPS 역치" · 자막: 손바닥 한 장 ≈ 단백질 30g · 예상 O</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
+<div class="oxrow" data-k="t3"><div class="qt">3. 저녁 한 끼에 몰아먹지 않고 세 끼 고르게 드시나요? <span class="note">근거 p.174~177 "분배가 총량만큼 중요" · 예상 O</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
+<div class="oxrow" data-k="t4"><div class="qt">4. 라면·빵·배달음식으로 끼니 때우는 게 주 2회 이하인가요? <span class="note">근거 p.218 "포장된 초가공식품은 피하라" · 예상 O</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
+<div class="oxrow" data-k="t5"><div class="qt">5. 보충제·파우더 없이 음식으로만 단백질을 채우시나요? <span class="note">근거 p.133, 165 "동물 원물이면 보충제 불필요" · 예상 O · 서흥님 킥멘트 기대 자리</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
+<div class="oxrow" data-k="t6"><div class="qt">6. 이 식습관, 몇 달이 아니라 몇 년째 이어오고 계신가요? <span class="note">근거 p.101 "습관·세포 기억, 60세 이후 보상" · 예상 O · [책 읽기] 낭독과 회수 연결</span></div><button class="oxbtn o">O</button><button class="oxbtn x">X</button></div>
 </div>
 <div id="score"><b>0</b> / 6<span id="scoreLabel">0~2 평균 · 3~4 챙기는 편 · 5~6 단백질 만렙</span></div>
 <div class="ment"><span class="mtag">📋 클로징 멘트 — 점수 넣어서</span>"서흥님 O개 나왔어요. 보통 한두 개 나오는 테스트에서 이 점수면… 이게 왜 이 몸이 나오는지 답이 나오네요. 운동만 하신 게 아니라 '제대로 먹는 것'까지 다 하고 계셨던 거예요." + 시청자 댓글 CTA: "여러분은 몇 점인지 댓글로!"</div>
@@ -404,6 +446,9 @@ function resetAll(){
     state={}; save(); applyAll();
   }
 }
+document.querySelectorAll('.foldhead').forEach(function(h){
+  h.addEventListener('click',function(){h.parentElement.classList.toggle('open');});
+});
 applyAll();
 pullRemote();
 setInterval(pullRemote,4000);
